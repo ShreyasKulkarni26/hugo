@@ -1,92 +1,120 @@
-# HUGO — Fashion Intelligence MCP v1
+# HUGO
+### Your taste. Better dressed.
 
-**Dress like yourself. Just better.**
+**A little more intention. A little less buying things that don't work.**
 
-HUGO is a specialist fashion-intelligence layer for AI assistants. It is designed to make an assistant better at styling, fashion reasoning, and evidence-based product evaluation—not to replace it with another chatbot.
+HUGO is your personal fashion intelligence layer. Think of it as having a very well-dressed friend who knows about silhouettes, fabrics, proportions, colour, styling and, most importantly, what actually works together.
 
-HUGO's voice is that of a cool, well-informed fashion creator: confident, specific, conversational, and a little opinionated, without forced slang or fake hype.
+Whether you're figuring out what to wear to dinner, trying to build a better wardrobe, or hunting for that one perfect pair of trousers, HUGO helps your AI assistant think about fashion with a little more taste.
 
-## What v1 does
+No new chatbot to learn. No complicated fashion vocabulary required. Just bring HUGO into an AI assistant you already use.
+
+---
+
+## So, what does HUGO actually do?
+
+A few things. And hopefully, rather well.
+
+- **Find your style.** Turn vague preferences like "quiet luxury, but not boring" into something more actionable.
+- **Put outfits together.** Get considered combinations based on occasion, climate, budget, fit and aesthetic.
+- **Understand why things work.** Silhouette, colour, proportions, materials, layering. The details matter.
+- **Shop with intention.** Create smarter product searches and compare pieces against what you're actually looking for.
+- **Get a second opinion.** Have an outfit reviewed before you leave the house. Sometimes the answer is simply to take one thing off.
+
+The idea isn't to dress everyone the same way. It's to help you dress more like yourself.
+
+## How to use HUGO
+
+You don't need to download this repository, install Python, write code or understand what an MCP server is.
+
+HUGO is designed to connect to compatible AI assistants through the Model Context Protocol (MCP).
+
+### Step 1. Have an AI assistant
+
+Use an AI assistant that supports custom remote MCP connections.
+
+HUGO is designed to work with compatible clients such as Claude and ChatGPT. Availability and connection options depend on the platform and your account.
+
+### Step 2. Connect HUGO
+
+Once the public HUGO server is live:
+
+1. Open your AI assistant's settings.
+2. Find its Connectors or MCP integrations section.
+3. Choose the option to add a custom remote MCP server.
+4. Paste the official HUGO connection URL.
+5. Complete the connection prompts.
+
+**HUGO connection URL:** `COMING SOON — PUBLIC SERVER NOT YET DEPLOYED`
+
+That's it. You don't need to clone this GitHub repository. The repository is where HUGO's intelligence is developed; the public server is what your AI assistant connects to.
+
+### Step 3. Start talking fashion
+
+Once connected, open a conversation and try something like:
+
+> I'm going to dinner this weekend. Smart casual, understated, maybe a little old money. I have ₹8,000 to spend. Put together a few looks.
+
+Or:
+
+> I want to buy better trousers. I usually wear relaxed fits, but I hate when they look sloppy. What should I look for?
+
+Or:
+
+> Here's an outfit I'm thinking of wearing. Be honest. What's working and what needs editing?
+
+You can speak naturally. HUGO handles the fashion-specific thinking behind the scenes.
+
+## What HUGO knows how to do
+
+HUGO currently includes tools for:
 
 | Tool | What it does |
 |---|---|
-| `hugo_build_style_dna` | Structures the user's explicit style preferences into a temporary profile card. |
-| `hugo_build_styling_brief` | Separates hard constraints from softer aesthetic preferences. |
-| `hugo_get_outfit_formula` | Returns a flexible outfit formula for the occasion and aesthetic. |
-| `hugo_fashion_knowledge` | Explains silhouette, fit, colour, fabric, layering, occasion, and footwear, with a garment/fabric glossary. |
-| `hugo_evaluate_outfit` | Gives a structured outfit critique and flags missing information. |
-| `hugo_build_product_search_queries` | Creates targeted shopping queries for the host assistant's own search. |
-| `hugo_compare_products` | Compares actual candidate details against user requirements. |
-| `hugo_process_style_feedback` | Structures feedback while keeping one-off reactions context-specific. |
+| Style DNA | Structures your stated fashion preferences |
+| Styling briefs | Translates an occasion into styling requirements |
+| Outfit formulas | Builds considered outfit combinations |
+| Fashion knowledge | Explains garments, fabrics, fit and styling principles |
+| Outfit evaluation | Reviews an outfit and suggests improvements |
+| Product search | Creates more targeted shopping searches |
+| Product comparison | Evaluates products against your requirements |
+| Style feedback | Turns likes and dislikes into preference signals |
 
-## What v1 deliberately does not do
+## A note on shopping
 
-- No LLM inference or model API calls.
-- No store crawling, private product catalogue, or live inventory/price verification.
-- No persistent personal style memory or user accounts.
-- No paid database, subscription, custom domain, or paid service is required by the code.
+HUGO helps your AI assistant search and evaluate products. It does not currently operate its own retailer catalogue.
 
-The connected AI assistant supplies the model and any available search. HUGO supplies fashion-specific knowledge and deterministic tools. Third-party AI plans and their usage limits are outside HUGO's control.
+Your AI assistant uses whatever search capabilities are available to it. HUGO adds the fashion intelligence: what to look for, what to compare and what might be missing from a product listing.
 
-## Requirements
+We won't pretend to know whether something is in stock, what it costs today, or how a fabric feels unless there's evidence.
 
-- Node.js 22 (the user's current Node 22.15 is suitable)
-- npm
-- A free Cloudflare account to deploy on the free Workers plan
-- GitHub Free for source hosting
+## A note on personalisation
 
-All dependencies are open-source packages. Package installation does not require a paid licence. Stay on Cloudflare's Free plan; the current published limit is 100,000 requests per day and 10 ms CPU time per request. When the Free daily request limit is exceeded, Cloudflare returns Error 1027. Do not switch to a paid Workers plan, add a custom domain, enable a paid database, or add billing for HUGO.
+HUGO's current release can structure your preferences during a conversation, but it does not yet save a personal style profile between sessions.
 
-## Run locally
+Persistent personal taste memory is on the roadmap. Until that's implemented, don't assume HUGO remembers your preferences next time.
 
-```powershell
-npm install
-npm run typecheck
-npm test
-npm run dev
-```
+## The philosophy
 
-Wrangler prints a local URL. The MCP endpoint is `/mcp` (usually `http://localhost:8787/mcp`).
+Good style isn't about owning more clothes.
 
-## Test with MCP Inspector
+It's about understanding what works, buying fewer things badly, and making better decisions with what you have.
 
-In another terminal:
+Less noise. Better choices. A wardrobe that actually feels like yours.
 
-```powershell
-npx @modelcontextprotocol/inspector
-```
+**That's HUGO.**
 
-Choose Streamable HTTP and enter the local `/mcp` URL. The Inspector is a free developer tool; it may download its packages through npm.
+---
 
-## Deploy on the free tier
+## Project status
 
-```powershell
-npx wrangler login
-npm run deploy
-```
+HUGO is an evolving, open-source project. The current codebase is under active development.
 
-Use the free `workers.dev` hostname generated by Cloudflare. Do not add a custom domain or enable a paid Workers plan. Confirm that the Cloudflare dashboard still shows the Free plan before deploying.
+- Current release: **Fashion Intelligence v1**
+- Public remote server: **Coming soon**
+- Cost philosophy: **$0. No paid AI APIs or subscriptions.**
+- Source code: [GitHub — HUGO](https://github.com/ShreyasKulkarni26/hugo)
 
-The endpoint will look like:
+HUGO is intended to remain free to access. Hosting will use free-tier infrastructure, subject to provider limits and availability.
 
-`https://hugo-fashion-intelligence.<your-workers-subdomain>.workers.dev/mcp`
-
-## Push to GitHub
-
-This project is intended for `https://github.com/ShreyasKulkarni26/hugo`.
-
-```powershell
-git add .
-git commit -m "Build HUGO fashion intelligence v1"
-git push
-```
-
-## Example user request
-
-> I'm going to dinner. I like understated, relaxed but not oversized fits, muted colours, and minimal branding. Budget is ₹8,000. Build me a look, then help me find actual products in India.
-
-HUGO structures the style preferences and constraints, helps the host AI build outfit directions, generates targeted product searches, and evaluates only the real product attributes returned by the host assistant's search.
-
-## Cost policy
-
-HUGO's project rule is **$0 spend**. Do not add any paid API, plan, database, custom domain, or subscription. Free-tier limits can change; stay within the currently available free allowances. If a feature cannot be provided reliably for free, defer it or explain the limitation rather than enabling billing.
+*Built for people who care about getting dressed. Not just getting dressed up.*
