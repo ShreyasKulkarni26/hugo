@@ -1,0 +1,23 @@
+{
+  "name": "hugo-fashion-intelligence-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A free, stateless fashion-intelligence MCP server.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "agents": "0.35.1",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.50.0",
+    "@cloudflare/workers-types": "5.20261207.1"
+  }
+}
